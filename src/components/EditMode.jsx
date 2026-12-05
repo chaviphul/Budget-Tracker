@@ -8,12 +8,13 @@ const EditMode = ({ setIsEditing }) => {
     const enteredValue = newbudget.current.value;
     setIsEditing(false);
 
-    if (enteredValue === "") {
-      editBudget(10000);
+    const value = Number(enteredValue);
+
+    if (enteredValue.trim() === "" || !Number.isFinite(value) || value < 0) {
       return;
     }
 
-    editBudget(enteredValue);
+    editBudget(value);
   };
   return (
     <>

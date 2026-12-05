@@ -7,9 +7,11 @@ const AddExpenses = () => {
   const expenseCost = useRef();
 
   const handleSave = () => {
-    const name = expenseName.current.value;
-    const cost = expenseCost.current.value;
-    if (!name || !cost) return;
+    const name = expenseName.current.value.trim();
+    const cost = Number(expenseCost.current.value);
+
+    if (!name) return;
+    if (!Number.isFinite(cost) || cost <= 0) return;
 
     addExpense(name, cost);
     expenseName.current.value = "";
