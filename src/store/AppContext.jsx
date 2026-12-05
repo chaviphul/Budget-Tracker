@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react";
 
 const initialState = {
-  budget: 2000,
+  budget: 10000,
   expensesList: [],
   searchTerm: "",
 };

@@ -5,8 +5,15 @@ const EditMode = ({ setIsEditing }) => {
   const { budget, editBudget } = useContext(BudgetContext);
   const newbudget = useRef();
   const handleSave = () => {
+    const enteredValue = newbudget.current.value;
     setIsEditing(false);
-    editBudget(newbudget.current.value);
+
+    if (enteredValue === "") {
+      editBudget(10000);
+      return;
+    }
+
+    editBudget(enteredValue);
   };
   return (
     <>
