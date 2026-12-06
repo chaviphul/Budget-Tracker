@@ -1,10 +1,11 @@
-import { createContext, useReducer } from "react";
+import { createContext, useEffect, useReducer } from "react";
 
 const initialState = {
   budget: 10000,
   expensesList: [],
   searchTerm: "",
 };
+
 const appReducer = (state, action) => {
   if (action.type === "ADD_EXPENSE") {
     return {
@@ -32,6 +33,17 @@ const appReducer = (state, action) => {
   return state;
 };
 
+const initializer = (initialState) => {
+  const savedData = localStorage.getItem("budgetTracker");
+  if (savedData) {
+    return {
+      ...initialState,
+      ...JSON.parse(savedData),
+    };
+  }
+  return initialState;
+};
+
 export const BudgetContext = createContext({
   budget: 0,
   expensesList: [],
@@ -43,7 +55,16 @@ export const BudgetContext = createContext({
 });
 
 const AppContext = ({ children }) => {
-  const [state, dispatch] = useReducer(appReducer, initialState);
+  const [state, dispatch] = useReducer(appReducer, initialState, initializer);
+
+  useEffect(() => {
+    const data = JSON.stringify({
+      budget: state.budget,
+      expensesList: state.expensesList,
+    });
+
+    localStorage.setItem("budgetTracker", data);
+  }, [state]);
 
   const addExpense = (expenseName, expenseCost) => {
     dispatch({

@@ -5,7 +5,6 @@ const AddExpenses = () => {
   const { addExpense } = useContext(BudgetContext);
   const expenseName = useRef();
   const expenseCost = useRef();
-
   const handleSave = () => {
     const name = expenseName.current.value.trim();
     const cost = Number(expenseCost.current.value);
